@@ -169,3 +169,21 @@ This file contains methods:
     );
   }
 ```
+### girl.page.ts/ghost.page.ts/galaxy.post.ts/game.page.ts 
+These files has the same structure. There is only one method which gets unique data from omdbapi. Example of code from girl.page.ts:
+```
+movies:any=[];
+
+  constructor(private moviesService:MoviesService) { }
+
+  ngOnInit() {
+    //get data from omdbapi
+    this.moviesService.GetGirlData().subscribe(
+      (data)=>{
+      this.movies = data.Search;
+      }
+      );
+      
+  }
+```
+### movie-service.service.ts
