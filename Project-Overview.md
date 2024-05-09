@@ -187,3 +187,97 @@ movies:any=[];
   }
 ```
 ### movie-service.service.ts
+Current service sends requests and gets data from omdbapi. This service is used in each page in the app.
+```constructor(private httpClient:HttpClient) { }
+  
+  //get data from omdbapi
+  GetGirlData():Observable<any>{
+    
+  return this.httpClient.get('https://www.omdbapi.com/?i=tt3896198&apikey=9a756555&s=%27girl%27');
+}
+GetGameData():Observable<any>{
+    
+  return this.httpClient.get('https://www.omdbapi.com/?i=tt3896198&apikey=9a756555&s=%27game%27');
+}
+GetGhostData():Observable<any>{
+    
+  return this.httpClient.get('https://www.omdbapi.com/?i=tt3896198&apikey=9a756555&s=%27ghost%27');
+}
+GetGalaxyData():Observable<any>{
+    
+  return this.httpClient.get('https://www.omdbapi.com/?i=tt3896198&apikey=9a756555&s=%27galaxy%27');
+}
+  GetShawsankData():Observable<any>
+  {
+    return this.httpClient.get('https://www.omdbapi.com/?i=tt0111161&apikey=9a756555');
+  }
+
+  GetGodfatherData():Observable<any>
+  {
+    return this.httpClient.get('https://www.omdbapi.com/?i=tt0068646&apikey=9a756555');
+  }
+
+  GetDarkKnightData():Observable<any>
+  {
+    return this.httpClient.get('https://www.omdbapi.com/?i=tt0468569&apikey=9a756555');
+
+  }
+  ``` 
+### random-movie-generator.service.ts
+Current service contains method which choose random movie from the array and return it
+```//array with movie names
+  movieTitles: string[] = [
+    "Gone Girl",
+    "The Girl with the Dragon Tattoo",
+    "New Girl",
+    "The Girl Next Door",
+    "Girl, Interrupted",
+    "The Girl on the Train",
+    "The Danish Girl",
+    "Gossip Girl",
+    "Lars and the Real Girl",
+    "Game of Thrones",
+    "The Imitation Game",
+    "Squid Game",
+    "Sherlock Holmes: A Game of Shadows",
+    "The Game",
+    "Game Night",
+    "Ender's Game",
+    "Molly's Game",
+    "Spy Game",
+    "Gerald's Game",
+    "Mission: Impossible - Ghost Protocol",
+    "Ghost Rider",
+    "Ghost",
+    "Ghost in the Shell",
+    "The Ghost Writer",
+    "Ghost World",
+    "Ghost Rider: Spirit of Vengeance",
+    "Ghost Ship",
+    "Ghost Dog: The Way of the Samurai",
+    "Guardians of the Galaxy",
+    "Guardians of the Galaxy Vol. 2",
+    "Guardians of the Galaxy Vol. 3",
+    "The Hitchhiker's Guide to the Galaxy",
+    "Galaxy Quest",
+    "The Guardians of the Galaxy Holiday Special",
+    "The Hitchhiker's Guide to the Galaxy",
+    "Galaxy of Terror",
+    "The Tatami Galaxy",
+    "Super Mario Galaxy",
+    "The Godfather",
+    "The Dark Knight",
+    "The Shawshank Redemption",
+
+  ];
+  
+
+  constructor() { }
+
+  //get random movie from the array
+  getRandomMovie(): Observable<string> {
+    const randomNumber = Math.floor(Math.random() * this.movieTitles.length);
+    const randomMovieTitle = this.movieTitles[randomNumber];
+    return of(randomMovieTitle);
+  }
+```  
