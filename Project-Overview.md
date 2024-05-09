@@ -67,3 +67,105 @@ This page is divided on 5 sections.
                 </ion-title>
               </ion-col>
 ```
+### Girl/Game/Ghost/Galaxy pages
+The idea of these pages is to show movies which contain Girl/Game/Ghost/Galaxy in their names. Example of code from girl page:
+```
+          <div *ngFor="let movie of movies" class="movieView">
+            <img src="{{movie.Poster}}">
+            <p>{{movie.Title}}</p>
+          </div>
+```
+### home.page.ts
+This file contains methods:
+1. GPS detecting, calculation and storing nearest cinema. Firstly, the app gets user's current coordinates. Then the search of nearest cinema appears which is based on comparing user coordinates and coordinates of cinemas in Galway. Finally, we store and show result.
+```async ionViewWillEnter() {
+    //create storage
+    await this.storage.create();
+    //get nerest cinema name from our storage
+    this.nearestCinema = await this.storage.get('nearestCinema');
+  }
+
+  async getGPS() {
+    //get gps goordinates
+    this.coordinates = await Geolocation.getCurrentPosition();
+    this.lat = this.coordinates.coords.latitude;
+    this.long = this.coordinates.coords.longitude;
+    this.getNearestCinema();
+  }
+
+  //method which calculates shortest distance
+  public getNearestCinema(): any {
+    //check for gps coordinates
+    if (this.lat !== undefined && this.long !== undefined) {
+      //initialize min distance
+      this.minDistance = Infinity;
+
+      //find nearest cinema
+      for (const cinema of this.cinemas) {
+        const distance = this.calculateDistance(this.lat, this.long, cinema.lat, cinema.lon);
+        //update nearest cinema
+        if (distance < this.minDistance) {
+          this.minDistance = distance;
+          this.nearestCinemaName = cinema.name;
+        }
+      }
+      //store nearest cinema
+      this.nearestCinema = this.nearestCinemaName;
+      this.storage.set('nearestCinema', this.nearestCinemaName);
+      return this.nearestCinema;
+    }
+  }
+
+  //get radians
+  rad(deg: number) {
+    return deg * (Math.PI / 180);
+  }
+
+  public calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number) {
+    const R = 6371; //Earth radius in km
+    const dLat = this.rad(lat2 - lat1);
+    const dLon = this.rad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(this.rad(lat1)) * Math.cos(this.rad(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    const d = R * c;
+    return d;
+  }
+```
+2. Fetching movie data. Method getRandomMovie is not used in ngOnInit()
+```ngOnInit() {
+
+    //fetch movie data
+    this.movieService.GetShawsankData().subscribe(
+      (data) => {
+        this.ShawsankPoster = data.Poster;
+      }
+
+    )
+
+    this.movieService.GetGodfatherData().subscribe(
+      (data) => {
+        this.GodfatherPoster = data.Poster;
+      }
+
+    )
+
+    this.movieService.GetDarkKnightData().subscribe(
+      (data) => {
+        this.DarkKnightPoster = data.Poster;
+      }
+
+    )
+
+  }
+
+  getRandomMovie(): void {
+    this.randomMovieGeneratorService.getRandomMovie().subscribe(
+      (movieTitle: string) => {
+        this.RandomMovieTitle = movieTitle;
+      }
+    );
+  }
+```
